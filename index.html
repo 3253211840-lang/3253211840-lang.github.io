@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webcam Streamer — TCP &amp; UDP Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav container">
+            <a class="brand" href="#top">Webcam<span>Streamer</span></a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#tcp-udp">TCP vs UDP</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container">
+                <h1>Stream your webcam over the network</h1>
+                <p class="hero-sub">
+                    A minimal Python + OpenCV demonstration that sends live
+                    video over TCP and UDP sockets.
+                </p>
+                <a class="btn" href="#features">Learn more</a>
+            </div>
+        </section>
+
+        <section id="overview" class="section">
+            <div class="container">
+                <h2>Overview</h2>
+                <p>
+                    This project captures frames from a local webcam, compresses
+                    them as JPEG, and transmits them from a server process to a
+                    client process on <code>127.0.0.1</code>. Two transports are
+                    implemented side by side so their trade-offs can be observed
+                    directly.
+                </p>
+            </div>
+        </section>
+
+        <section id="features" class="section section-alt">
+            <div class="container">
+                <h2>Features</h2>
+                <div class="cards">
+                    <article class="card">
+                        <h3>Live capture</h3>
+                        <p>
+                            Frames are read from the webcam with OpenCV and
+                            encoded on the fly.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Two transports</h3>
+                        <p>
+                            The same stream is delivered over reliable TCP and
+                            low-latency UDP.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Plain sockets</h3>
+                        <p>
+                            Only the Python standard library socket module is
+                            used — no frameworks.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="tcp-udp" class="section">
+            <div class="container">
+                <h2>TCP vs UDP</h2>
+                <div class="compare">
+                    <div class="compare-box">
+                        <h3>TCP</h3>
+                        <ul>
+                            <li>Reliable and ordered</li>
+                            <li>Retransmits lost data</li>
+                            <li>Higher latency</li>
+                            <li>Byte-stream framing needed</li>
+                        </ul>
+                    </div>
+                    <div class="compare-box">
+                        <h3>UDP</h3>
+                        <ul>
+                            <li>Low, steady latency</li>
+                            <li>Best-effort delivery</li>
+                            <li>May drop or reorder</li>
+                            <li>Chunking + reassembly needed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Built with plain HTML &amp; CSS.</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
